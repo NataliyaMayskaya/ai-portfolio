@@ -3,11 +3,12 @@
 
 from pathlib import Path
 import sys
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
 
 SUPPORTED = {".jpg", ".jpeg", ".png", ".webp"}
 AUTHOR = "Наталия Майская"
 SUBTITLE = "AI VISUAL PORTFOLIO"
+MARKER = "Nataliya Mayskaya | AI VISUAL PORTFOLIO"
 FONT_REGULAR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
@@ -24,13 +25,18 @@ def apply(path: Path) -> bool:
         return False
 
     with Image.open(path) as source:
-        image = source.convert("RGBA")
+        exif = source.getexif()
+        if MARKER in str(exif.get(270, "")) or MARKER in str(source.info.get("portfolio_watermark", "")):
+            print(f"Already watermarked: {path}")
+            return False
+
+        image = ImageOps.exif_transpose(source).convert("RGBA")
         width, height = image.size
         if width < 180 or height < 120:
             print(f"Skipped small image: {path}")
             return False
 
-        # A compact signature, scaled with the image and kept clear of the edge.
+        # Compact two-line signature, scaled with the image.
         name_size = max(13, round(width * 0.020))
         sub_size = max(8, round(width * 0.009))
         margin = max(12, round(width * 0.028))
@@ -48,38 +54,38 @@ def apply(path: Path) -> bool:
         x = width - margin - block_w
         y = height - margin - block_h
 
-        # Choose ink with contrast against the local bottom-right area.
+        # Select a contrasting ink from the image area behind the signature.
         sample = image.convert("RGB").crop((
             max(0, width - margin - block_w - 8),
             max(0, height - margin - block_h - 8),
             width,
             height,
         ))
-        pixels = list(sample.resize((1, 1)).getdata())
-        luminance = sum(pixels[0]) / 3 if pixels else 128
+        r, g, b = sample.resize((1, 1)).getpixel((0, 0))
+        luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
         rgb = (35, 35, 35) if luminance > 150 else (255, 255, 255)
-        alpha = 185
-        fill = (*rgb, alpha)
-        shadow = (0, 0, 0, 45) if luminance > 150 else (0, 0, 0, 85)
+        fill = (*rgb, 185)
+        shadow = (0, 0, 0, 55)
 
-        # A restrained soft shadow keeps the signature legible without a badge.
+        # No badge or frame: just a restrained signature and soft shadow.
         draw.text((x + 1, y + 1), AUTHOR, font=name_font, fill=shadow)
         draw.text((x, y), AUTHOR, font=name_font, fill=fill)
         sub_y = y + name_h + gap
         draw.text((x + 1, sub_y + 1), SUBTITLE, font=sub_font, fill=shadow)
         draw.text((x, sub_y), SUBTITLE, font=sub_font, fill=fill)
 
-        output = image
-        save_args = {}
-        if path.suffix.lower() in {".jpg", ".jpeg"}:
-            output = image.convert("RGB")
-            save_args = {"quality": 94, "optimize": True}
-        elif path.suffix.lower() == ".webp":
-            save_args = {"quality": 94, "method": 6}
+        exif[270] = MARKER
+        exif[274] = 1  # Orientation is normalized above.
+        suffix = path.suffix.lower()
+        if suffix in {".jpg", ".jpeg"}:
+            image.convert("RGB").save(path, quality=94, optimize=True, exif=exif.tobytes())
+        elif suffix == ".webp":
+            image.save(path, quality=94, method=6, exif=exif.tobytes())
         else:
-            save_args = {"optimize": True}
+            pnginfo = PngImagePlugin.PngInfo()
+            pnginfo.add_text("portfolio_watermark", MARKER)
+            image.save(path, optimize=True, pnginfo=pnginfo, exif=exif.tobytes())
 
-        output.save(path, **save_args)
         print(f"Watermarked: {path}")
         return True
 
