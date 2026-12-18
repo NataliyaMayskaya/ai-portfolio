@@ -1,0 +1,44 @@
+name: Запрос на использование работы или заказ
+description: Напишите, если хотите использовать работу из портфолио или заказать визуальный материал.
+title: "Запрос: "
+labels: ["permission-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за интерес к портфолио Наталии Майской.
+        Отправка запроса не означает автоматического разрешения на использование работы.
+  - type: input
+    id: work
+    attributes:
+      label: Какая работа вас заинтересовала?
+      description: Укажите название работы или ссылку на страницу/изображение.
+      placeholder: Название или ссылка
+    validations:
+      required: true
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: Цель обращения
+      options:
+        - Хочу получить разрешение на использование работы
+        - Хочу заказать создание визуального материала
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Расскажите подробнее
+      description: Где и как планируете использовать работу или что хотите заказать?
+      placeholder: Опишите задачу, площадку и предполагаемый способ использования.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Как с вами связаться?
+      description: Оставьте удобный контакт. Не публикуйте конфиденциальные данные.
+      placeholder: Email или ссылка на профиль
+    validations:
+      required: true
