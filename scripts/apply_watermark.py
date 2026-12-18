@@ -167,11 +167,11 @@ def apply(path:Path,dry_run:bool=False)->dict[str,Any]:
 
 def main()->int:
     parser=argparse.ArgumentParser()
-    parser.add_argument("--dry-run",action="store_true",help="Assess placement without changing images")
+    parser.add_argument("--apply",action="store_true",help="Write the watermark to the specified image copies; without this flag only assess placement")
     parser.add_argument("--report",type=Path,help="Write JSON report to this path")
     parser.add_argument("files",nargs="*")
     args=parser.parse_args()
-    results=[apply(Path(name),dry_run=args.dry_run) for name in args.files]
+    results=[apply(Path(name),dry_run=not args.apply) for name in args.files]
     for item in results:print(json.dumps(item,ensure_ascii=False))
     if args.report:
         args.report.parent.mkdir(parents=True,exist_ok=True)
