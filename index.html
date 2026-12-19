@@ -3,60 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Портфолио визуальных работ: ИИ-генерация, товарные изображения, рекламные карточки и инфографика.">
+  <meta name="description" content="Портфолио Наталии Майской — ИИ-визуал, товарные фотографии и рекламные изображения.">
   <meta name="theme-color" content="#f6f4ef">
-  <title>Моё ИИ-портфолио — визуальные работы</title>
+  <title>Наталия Майская — ИИ-визуал</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+    .gallery-card{min-width:0}
+    .gallery-card a{display:block;background:#eeece7;border-radius:4px;overflow:hidden}
+    .gallery-card img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+    .gallery-card h3{margin:14px 0 0;font:600 1rem Manrope,sans-serif;overflow-wrap:anywhere}
+    .gallery-empty{padding:32px 0;color:#777}
+    @media(max-width:600px){.gallery-grid{gap:20px}.gallery-card img{max-height:480px}}
+  </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="На главную">МОЁ ИИ-ПОРТФОЛИО<span>•</span></a>
+    <a class="wordmark" href="#top" aria-label="На главную">НАТАЛИЯ МАЙСКАЯ<span>•</span></a>
     <a class="top-link" href="#works">СМОТРЕТЬ РАБОТЫ <span aria-hidden="true">↘</span></a>
   </header>
   <main id="top">
     <section class="intro">
-      <div class="intro-kicker"><span class="kicker-line"></span> ВИЗУАЛЬНЫЕ РАБОТЫ</div>
-      <h1>Образы, которые<br><em>говорят сами за себя.</em></h1>
+      <div class="intro-kicker"><span class="kicker-line"></span> ИИ-ВИЗУАЛ</div>
+      <h1>Визуальные решения<br><em>для реальных предметов.</em></h1>
       <div class="intro-bottom">
-        <p>Подборка проектов, созданных с помощью ИИ: рекламные изображения, товарные карточки и визуальные решения.</p>
+        <p>Товарные фотографии, рекламные изображения и визуальные работы, созданные с помощью ИИ.</p>
         <a class="round-link" href="#works" aria-label="Перейти к работам">↓</a>
       </div>
-      <div class="intro-index" aria-hidden="true">PORTFOLIO&nbsp; / &nbsp;2026</div>
     </section>
     <section class="works" id="works">
       <div class="works-head">
-        <div><div class="section-kicker">ИЗБРАННЫЕ ПРОЕКТЫ</div><h2>Работы<span class="superscript">03</span></h2></div>
-        <p>Каждый проект — отдельная визуальная задача.</p>
+        <div><div class="section-kicker">ПОРТФОЛИО</div><h2>Работы</h2></div>
+        <p>Галерея опубликованных визуальных работ.</p>
       </div>
-      <div class="project-grid">
-        <article class="project project-wide">
-          <div class="project-image image-samovar" aria-label="Место для изображения рекламной карточки самовара">
-            <span class="image-index">01 / РЕКЛАМНЫЙ ВИЗУАЛ</span><span class="image-placeholder">ИЗОБРАЖЕНИЕ<br>ПРОЕКТА</span>
-          </div>
-          <div class="project-info"><div><span class="project-type">ТОВАРНАЯ ПОДАЧА</span><h3>Самовар</h3></div><span class="project-number">01</span></div>
-          <p class="project-description">Рекламная карточка и визуальная подача товара.</p>
-        </article>
-        <article class="project">
-          <div class="project-image image-crystal" aria-label="Место для изображения серии карточек MARIANA">
-            <span class="image-index">02 / СЕРИЯ КАРТОЧЕК</span><span class="image-placeholder">ИЗОБРАЖЕНИЕ<br>ПРОЕКТА</span>
-          </div>
-          <div class="project-info"><div><span class="project-type">ИНФОГРАФИКА</span><h3>MARIANA</h3></div><span class="project-number">02</span></div>
-          <p class="project-description">Визуальная презентация хрустальной коллекции.</p>
-        </article>
-        <article class="project">
-          <div class="project-image image-folder" aria-label="Место для изображения папки для рисунков">
-            <span class="image-index">03 / ПРЕДМЕТНЫЙ ВИЗУАЛ</span><span class="image-placeholder">ИЗОБРАЖЕНИЕ<br>ПРОЕКТА</span>
-          </div>
-          <div class="project-info"><div><span class="project-type">РЕКЛАМНАЯ КАРТОЧКА</span><h3>Папка для рисунков</h3></div><span class="project-number">03</span></div>
-          <p class="project-description">Рекламная подача изделия с помощью ИИ-визуала.</p>
-        </article>
-      </div>
-      <div class="more-note"><span class="more-line"></span><span>НОВЫЕ РАБОТЫ БУДУТ ДОБАВЛЯТЬСЯ</span><span class="more-line"></span></div>
+      <div id="gallery" class="gallery-grid" aria-live="polite"><p class="gallery-empty">Загружаю работы…</p></div>
     </section>
   </main>
-  <footer><a class="wordmark" href="#top">МОЁ ИИ-ПОРТФОЛИО<span>•</span></a><span>ВИЗУАЛЬНЫЕ РАБОТЫ · 2026</span><a href="#top" class="back-top">НАВЕРХ ↑</a></footer>
+  <footer><a class="wordmark" href="#top">НАТАЛИЯ МАЙСКАЯ<span>•</span></a><span>ИИ-ВИЗУАЛ</span><a href="#top" class="back-top">НАВЕРХ ↑</a></footer>
+  <script>
+    (async function(){
+      const gallery=document.getElementById('gallery');
+      try{
+        const response=await fetch('https://api.github.com/repos/NataliyaMayskaya/ai-portfolio/contents/assets/images?ref=main');
+        if(!response.ok) throw new Error('Не удалось получить список работ');
+        const files=await response.json();
+        const images=files.filter(file=>file.type==='file' && /\\.(png|jpe?g|webp)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+        gallery.replaceChildren();
+        if(!images.length){gallery.innerHTML='<p class="gallery-empty">Опубликованные работы скоро появятся.</p>';return;}
+        for(const file of images){
+          const card=document.createElement('article');
+          card.className='gallery-card';
+          const link=document.createElement('a');
+          link.href=file.download_url;
+          link.target='_blank';
+          link.rel='noopener';
+          const image=document.createElement('img');
+          image.src=file.download_url;
+          image.alt=file.name.replace(/\\.[^.]+$/,'');
+          image.loading='lazy';
+          link.append(image);
+          const title=document.createElement('h3');
+          title.textContent=file.name.replace(/\\.[^.]+$/,'').replace(/[_-]+/g,' ');
+          card.append(link,title);
+          gallery.append(card);
+        }
+      }catch(error){gallery.innerHTML='<p class="gallery-empty">Не удалось загрузить галерею. Попробуйте обновить страницу.</p>';}
+    })();
+  </script>
 </body>
 </html>
