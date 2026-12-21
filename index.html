@@ -47,7 +47,7 @@
     (async function(){
       const gallery=document.getElementById('gallery');
       // Keep this allow-list aligned with scripts/apply_watermark.py and the publication workflow.
-      const supportedImageExtensions=new Set(['jpg','jpeg','png','webp']);
+      const supportedImageExtensions=new Set(['jpg','jpeg','jpe','jfif','png','webp','bmp','dib','tif','tiff']);
       const extensionOf=name=>{
         const dot=name.lastIndexOf('.');
         return dot>0 ? name.slice(dot+1).toLowerCase() : '';
